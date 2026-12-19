@@ -1,0 +1,38 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RunbookDrift Social Preview">
+  <rect width="1280" height="640" fill="#0F171E"/>
+  <rect x="32" y="32" width="1216" height="576" rx="24" fill="#141F29" stroke="#273949" stroke-width="2"/>
+
+  <circle cx="112" cy="128" r="34" fill="#1C2C3B" stroke="#79B6E3" stroke-width="2"/>
+  <path d="M112 108L128 115V128C128 139 121.2 148.4 112 151.5C102.8 148.4 96 139 96 128V115L112 108Z" stroke="#79B6E3" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M105 128L110 133L119 123" stroke="#6FD3B0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="170" y="122" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2">RunbookDrift</text>
+  <text x="170" y="162" fill="#79B6E3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="600">AI-Powered Incident Response with Persistent Memory</text>
+
+  <text x="80" y="246" fill="#C7D2DA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20">Compare stateless AI triage against Vectorize Hindsight operational memory,</text>
+  <text x="80" y="278" fill="#C7D2DA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20">detect stale markdown runbook drift, and investigate live application error streams.</text>
+
+  <rect x="80" y="340" width="265" height="148" rx="14" fill="#192734" stroke="#2D4153"/>
+  <text x="104" y="382" fill="#79B6E3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">MEMORY BANKS</text>
+  <text x="104" y="418" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">retain · recall · reflect</text>
+  <text x="104" y="450" fill="#95A5B1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Dual episodic &amp; playbook stores</text>
+
+  <rect x="369" y="340" width="265" height="148" rx="14" fill="#192734" stroke="#2D4153"/>
+  <text x="393" y="382" fill="#F2937C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">GUARDRAILS</text>
+  <text x="393" y="418" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Negative Learning</text>
+  <text x="393" y="450" fill="#95A5B1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Blocks commands that worsened prod</text>
+
+  <rect x="658" y="340" width="265" height="148" rx="14" fill="#192734" stroke="#2D4153"/>
+  <text x="682" y="382" fill="#6FD3B0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">DRIFT AUDIT</text>
+  <text x="682" y="418" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Side-by-Side Diffs</text>
+  <text x="682" y="450" fill="#95A5B1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Detects stale RUNBOOK-CHK-04</text>
+
+  <rect x="947" y="340" width="253" height="148" rx="14" fill="#192734" stroke="#2D4153"/>
+  <text x="971" y="382" fill="#E8BD62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">LIVE DEBUG</text>
+  <text x="971" y="418" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600">Real-Time Triage</text>
+  <text x="971" y="450" fill="#95A5B1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Sanitized logs, SSE &amp; analytics</text>
+
+  <line x1="80" y1="534" x2="1200" y2="534" stroke="#273949"/>
+  <text x="80" y="572" fill="#95A5B1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Next.js · FastAPI · Groq · Vectorize Hindsight · SQLModel</text>
+  <text x="980" y="572" fill="#E8EEF1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">Team Hexasquad</text>
+</svg>
