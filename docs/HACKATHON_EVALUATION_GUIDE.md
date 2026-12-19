@@ -3,7 +3,8 @@
 **Tagline:** AI-Powered Incident Response with Persistent Memory  
 **Team:** Team Hexasquad  
 **Repository:** `https://github.com/Dubey-206/Run-BookDrift`  
-**Demo Video:** [https://youtu.be/b0Gh0dg92rI](https://youtu.be/b0Gh0dg92rI)
+**Demo Video (YouTube):** [https://youtu.be/b0Gh0dg92rI](https://youtu.be/b0Gh0dg92rI)  
+**Screen Recording (Google Drive):** [Watch Full Walkthrough MP4](https://drive.google.com/file/d/1MSSM9nBc77uQUH9AZIRA-3vO2Dwi6LHF/view?usp=drivesdk) ([Drive Folder](https://drive.google.com/drive/folders/1EYemdEBnw8LYAL45wvo4sAyd73EySuap))
 
 ---
 
@@ -109,6 +110,10 @@ Follow this exact evaluation path in the browser (`http://localhost:3000`):
 
 ## 5. Expected Outputs (Verified Examples)
 
+![Stateless AI vs Hindsight Comparison](assets/screenshots/02-stateless-vs-hindsight.png)
+![Live Debug Visual Analytics](assets/screenshots/03-live-debug-intelligence.png)
+![Runbook Drift Audit](assets/screenshots/07-runbook-drift-audit.png)
+
 - **Backend Automated Test Suite:** Running `.\.venv\Scripts\python.exe -m pytest -v` inside `backend/` yields **`26 passed`** across API/pipeline, Live Debug intelligence, and security guardrails.
 - **Verified Live Comparison Output (`payments-worker` `DuplicatePreparedStatementError` in `LIVE` mode):**
   - *Stateless AI (`openai/gpt-oss-120b`):* Recommended bypassing PgBouncer directly to the RDS primary endpoint.
@@ -151,7 +156,9 @@ Follow this exact evaluation path in the browser (`http://localhost:3000`):
 
 ## 9. Demo Reference
 
-- **Demo Video:** [https://youtu.be/b0Gh0dg92rI](https://youtu.be/b0Gh0dg92rI)
+- **Demonstration Video (YouTube):** [https://youtu.be/b0Gh0dg92rI](https://youtu.be/b0Gh0dg92rI)
+- **Full Screen Recording (Google Drive):** [`Screen Recording 2026-12-17 214924.mp4`](https://drive.google.com/file/d/1MSSM9nBc77uQUH9AZIRA-3vO2Dwi6LHF/view?usp=drivesdk) ([Drive Folder](https://drive.google.com/drive/folders/1EYemdEBnw8LYAL45wvo4sAyd73EySuap))
+- **Extracted UI Screenshots:** [`docs/assets/screenshots/`](assets/screenshots/README.md)
 
 ---
 

@@ -14,7 +14,7 @@ A read-only SRE incident triage, runbook drift auditing, and live debug intellig
 [![Groq](https://img.shields.io/badge/Inference-Groq-F55036)](backend/app/ai/llm.py)
 [![Vectorize Hindsight](https://img.shields.io/badge/Memory-Vectorize_Hindsight-2A6F9A)](backend/app/memory/hindsight_client.py)
 
-[Evaluation Guide](docs/HACKATHON_EVALUATION_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Setup Guide](docs/SETUP.md) · [Features](docs/FEATURES.md) · [API Reference](docs/API_REFERENCE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Demo Video](https://youtu.be/b0Gh0dg92rI)
+[Evaluation Guide](docs/HACKATHON_EVALUATION_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Setup Guide](docs/SETUP.md) · [Features](docs/FEATURES.md) · [API Reference](docs/API_REFERENCE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Demo Video](https://youtu.be/b0Gh0dg92rI) · [Screen Recording](https://drive.google.com/file/d/1MSSM9nBc77uQUH9AZIRA-3vO2Dwi6LHF/view?usp=drivesdk)
 
 </div>
 
@@ -87,18 +87,62 @@ flowchart LR
 
 ## Application Screenshots & Visual Showcase
 
-> **Capture Notice:** Application screenshots have not yet been captured in [`docs/assets/screenshots/`](docs/assets/screenshots/README.md) because browser remote debugging was unavailable in the local inspection environment. Follow the checklist in [`docs/assets/screenshots/README.md`](docs/assets/screenshots/README.md) to capture clean, secret-free PNGs at the paths listed below.
+Real application screenshots extracted from the live RunbookDrift walkthrough recording ([Google Drive Screen Recording](https://drive.google.com/file/d/1MSSM9nBc77uQUH9AZIRA-3vO2Dwi6LHF/view?usp=drivesdk) · [Screenshots Index](docs/assets/screenshots/README.md)):
 
-| Screen | Status & Target Path | What Evaluators Will See |
-| :--- | :--- | :--- |
-| **Main Dashboard & Incident Triage** | `[Capture Needed]` → `docs/assets/screenshots/01-incident-triage.png` | Light/Mono Corbel dashboard, top KPI tiles, Real-World & Preset alert selector, and ingestion box |
-| **Stateless AI vs. Hindsight Comparison** | `[Capture Needed]` → `docs/assets/screenshots/02-stateless-vs-hindsight.png` | Left Stateless guesses vs. Right Hindsight Blocked Actions, Verified Safe Fix, and Memory Citations |
-| **Live Debug Intelligence** | `[Capture Needed]` → `docs/assets/screenshots/03-live-debug-intelligence.png` | 6 KPI cards, side-by-side Test Case Processor, Severity Donut, Error Trends Line, and Category Bar Chart |
-| **Runbook Drift Audit** | `[Capture Needed]` → `docs/assets/screenshots/04-runbook-drift-audit.png` | `drift_score`, contradicted stale runbook sections, and line-by-line red/green `difflib` patch diff |
-| **Static Runbook Viewer** | `[Capture Needed]` → `docs/assets/screenshots/05-runbook-viewer.png` | Bundled `RUNBOOK-CHK-04` inspection drawer and `Copy Patched Runbook` workflow |
-| **Hindsight Memory Banks** | `[Capture Needed]` → `docs/assets/screenshots/06-hindsight-memory-banks.png` | Dual-bank topology (`service:{name}` episodic banks + `postmortem_playbook`) and provenance citations |
-| **Live Statuspage Feed** | `[Capture Needed]` → `docs/assets/screenshots/07-live-statuspage-feed.png` | Real-time incidents fetched from GitHub, Cloudflare, Supabase, and Vercel with `retain()` ingestion |
-| **Workspace Settings** | `[Capture Needed]` → `docs/assets/screenshots/08-workspace-settings.png` | **Light / Dark** toggle, **Mono / Pastel / Ocean / Sage** palettes, and **CACHED / LIVE** mode status |
+### 1. Main Dashboard & Incident Triage
+![Incident Triage Dashboard](docs/assets/screenshots/01-incident-triage.png)
+*Corbel Light/Mono dashboard showing top business-impact KPIs, Real-World Statuspage & Drift Preset ingestion (`ALERT-LIVE-001` / `RUNBOOK-CHK-04`), Dual Memory Banks, and the live outcome feedback bar.*
+
+### 2. Stateless AI vs. Hindsight Memory Comparison
+![Stateless AI vs Hindsight Comparison](docs/assets/screenshots/02-stateless-vs-hindsight.png)
+*Parallel side-by-side Groq inference (`openai/gpt-oss-120b`) on `payments-worker` `DuplicatePreparedStatementError`: Stateless AI suggests bypassing PgBouncer directly to RDS, while Hindsight recalls historical outages (`INC-2026-0412`, `INC-2026-0308`, `MEM-LIVE`), surfaces red **Historical Harmful Warnings Recalled**, and recommends keeping `statement_cache_size=0`.*
+
+### 3. Live Debug Intelligence & Interactive Test Case Processor
+![Live Debug Test Case Processor](docs/assets/screenshots/03-live-debug-intelligence.png)
+*Live Debug Intelligence workspace with inline **Test Case Processor & Live AI Reply** (`PROCESSED`, `92%` confidence, Recommended Fix, Blocked Harmful Action) directly above live analytics charts.*
+
+### 4. Visual Analytics, Log Explorer & Provenance Citations
+![Live Debug Visual Analytics Charts](docs/assets/screenshots/04-live-debug-analytics-charts.png)
+*Real-data observability charts: **Log Severity Donut**, **Error Trends Over Time** line chart, **Error Category Analysis** bar chart, **Errors by Service**, **MTTA/MTTR** recovery tiles, **Investigation Pipeline Activity**, and **Debug Session Activity**.*
+
+<details>
+<summary>More Screenshots: Log Explorer (Secret Redaction), Hindsight Citations, Statuspage Feed & Themes</summary>
+
+#### Live Debug Log Explorer (Two-Stage Secret Redaction)
+![Live Debug Log Explorer](docs/assets/screenshots/05-live-debug-log-explorer.png)
+*Sanitized event stream automatically redacting injected API keys (`[REDACTED:GROQ_KEY]`) and guarding against `<untrusted_log>` prompt injections.*
+
+#### Hindsight Citations & Audit History
+![Hindsight Citations and Audit History](docs/assets/screenshots/06-hindsight-citations-and-audit.png)
+*`12 RECALLED` memory citations with `JUST LEARNED · WORKED` badges alongside timestamped recall and retention lifecycle events.*
+
+#### Real-World Statuspage Feed
+![Real-World Statuspage Feed](docs/assets/screenshots/10-live-statuspage-feed.png)
+*Live Statuspage outages fetched from Cloudflare, Supabase, GitHub, and Vercel with one-click `Sync → Hindsight` retention and triage.*
+
+</details>
+
+### 5. Runbook Drift Audit & Side-by-Side Patch Diff
+![Runbook Drift Audit](docs/assets/screenshots/07-runbook-drift-audit.png)
+*Hindsight `reflect()` auditing `RUNBOOK-CHK-04` (`92 of 100 CRITICAL` Drift Severity Gauge) and surfacing contradicted commands linked to `INC-2026-0114`, `INC-2026-0203`, `INC-2026-0219`, and `INC-2026-0308`.*
+
+![Runbook Drift Side-by-Side Patch Diff](docs/assets/screenshots/08-runbook-drift-diff.png)
+*Deterministic red/green `difflib` patch diff replacing `DB_POOL_MAX=100` with PgBouncer transaction pooling (`DB_POOL_MAX=20`, `idle_in_transaction_session_timeout=5000`).*
+
+### 6. Hindsight Memory Banks & Workspace Settings
+![Hindsight Memory Banks](docs/assets/screenshots/09-hindsight-memory-banks.png)
+*Dual-bank topology separating 10 episodic `service:*` banks from the shared `postmortem_playbook` bank.*
+
+<details>
+<summary>Workspace Settings: Light/Mono Default & Dark/Ocean Mode</summary>
+
+![Workspace Settings Light Mono](docs/assets/screenshots/11-workspace-settings-light-mono.png)
+*Default **Light + Mono** appearance, 4 colour palettes (`Mono`, `Pastel`, `Ocean`, `Sage`), `CACHED` / `LIVE` mode switch, and key readiness indicators.*
+
+![Workspace Settings Dark Ocean](docs/assets/screenshots/12-workspace-settings-dark-ocean.png)
+*Dark NOC theme paired with the **Ocean** palette.*
+
+</details>
 
 ---
 
@@ -200,7 +244,8 @@ Common setup errors (`401` token mismatch in Live Debug, `422 CacheMissError` in
 
 ## Demo and Output Showcase
 
-- **Demonstration Video:** [Watch on YouTube](https://youtu.be/b0Gh0dg92rI)
+- **Demonstration Video (YouTube):** [Watch on YouTube](https://youtu.be/b0Gh0dg92rI)
+- **Full Screen Recording (Google Drive):** [Watch `Screen Recording 2026-12-17 214924.mp4`](https://drive.google.com/file/d/1MSSM9nBc77uQUH9AZIRA-3vO2Dwi6LHF/view?usp=drivesdk) ([Drive Folder](https://drive.google.com/drive/folders/1EYemdEBnw8LYAL45wvo4sAyd73EySuap))
 - **Verified Example (`payments-worker` `DuplicatePreparedStatementError` in `LIVE` mode):**
   - *Stateless AI (`openai/gpt-oss-120b`):* Recommended modifying the connection string to bypass PgBouncer directly to the RDS primary.
   - *Hindsight-Enhanced AI:* Recalled `12` memory citations (`INC-2026-0520`, `INC-2026-0308`), explicitly **blocked** direct RDS bypass, force-restart without drain, and raising `DB_POOL_MAX=100`, and returned the safe fix (`statement_cache_size=0` while preserving PgBouncer transaction pooling, `confidence: 0.96`).
