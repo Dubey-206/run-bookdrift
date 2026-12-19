@@ -1,0 +1,67 @@
+<svg width="1120" height="520" viewBox="0 0 1120 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RunbookDrift System Architecture Diagram">
+  <rect width="1120" height="520" rx="18" fill="#111921"/>
+  <rect x="16" y="16" width="1088" height="488" rx="14" stroke="#263645" stroke-width="1.5"/>
+  <text x="44" y="54" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">RunbookDrift System Architecture</text>
+  <text x="44" y="76" fill="#95A5B1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Read-only workflow: Incident Context → Groq + Hindsight Memory → Drift Audit → Actionable Insights</text>
+
+  <!-- Frontend & Inputs -->
+  <rect x="44" y="108" width="260" height="114" rx="12" fill="#17232E" stroke="#79B6E3" stroke-width="1.5"/>
+  <text x="64" y="136" fill="#79B6E3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">FRONTEND (:3000)</text>
+  <text x="64" y="162" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Next.js 15 + React 19</text>
+  <text x="64" y="186" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Triage · Live Debug · Statuspage</text>
+  <text x="64" y="204" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Drift Audit · Memory Banks · Settings</text>
+
+  <rect x="44" y="246" width="260" height="104" rx="12" fill="#17232E" stroke="#2D4153"/>
+  <text x="64" y="274" fill="#E8BD62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">LOCAL COLLECTOR &amp; TARGET</text>
+  <text x="64" y="299" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">collector/runbookdrift_collector.py</text>
+  <text x="64" y="321" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Tails sample_app/logs/app.log (:4100)</text>
+
+  <rect x="44" y="372" width="260" height="96" rx="12" fill="#17232E" stroke="#2D4153"/>
+  <text x="64" y="400" fill="#6FD3B0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">PUBLIC STATUSPAGE FEEDS</text>
+  <text x="64" y="425" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">GitHub · Cloudflare · Supabase · Vercel</text>
+  <text x="64" y="447" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Live v2 incident JSON feeds</text>
+
+  <!-- FastAPI Backend -->
+  <rect x="378" y="108" width="330" height="360" rx="14" fill="#14202B" stroke="#6FD3B0" stroke-width="1.5"/>
+  <text x="398" y="138" fill="#6FD3B0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">BACKEND API (FASTAPI :8000)</text>
+
+  <rect x="398" y="156" width="290" height="68" rx="10" fill="#1B2A38" stroke="#2D4153"/>
+  <text x="414" y="180" fill="#E8EEF1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Parallel Triage &amp; Drift Engine</text>
+  <text x="414" y="202" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">/incidents/compare · /outcome · /runbook/drift</text>
+
+  <rect x="398" y="238" width="290" height="82" rx="10" fill="#1B2A38" stroke="#2D4153"/>
+  <text x="414" y="262" fill="#E8EEF1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Live Debug Intelligence Pipeline</text>
+  <text x="414" y="284" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">/debug/* · Cookie Auth + CSRF + Rate Limit</text>
+  <text x="414" y="302" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">2-Stage Redactor · Fingerprinter · Queue · SSE</text>
+
+  <rect x="398" y="334" width="290" height="114" rx="10" fill="#1B2A38" stroke="#2D4153"/>
+  <text x="414" y="360" fill="#E8BD62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">SINGLE-FILE ADAPTER</text>
+  <text x="414" y="384" fill="#E8EEF1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">hindsight_client.py</text>
+  <text x="414" y="406" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Isolates aretain, arecall, areflect</text>
+  <text x="414" y="426" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">and snapshot fallback handling</text>
+
+  <!-- External AI, Memory, SQLite -->
+  <rect x="782" y="108" width="294" height="106" rx="12" fill="#17232E" stroke="#F2937C" stroke-width="1.5"/>
+  <text x="802" y="136" fill="#F2937C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">AI INFERENCE</text>
+  <text x="802" y="162" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Groq Cloud API</text>
+  <text x="802" y="186" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">openai/gpt-oss-120b → qwen/qwen3-32b</text>
+
+  <rect x="782" y="232" width="294" height="118" rx="12" fill="#17232E" stroke="#79B6E3" stroke-width="1.5"/>
+  <text x="802" y="260" fill="#79B6E3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">PERSISTENT MEMORY</text>
+  <text x="802" y="286" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Vectorize Hindsight Cloud</text>
+  <text x="802" y="310" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">service:{name} + postmortem_playbook</text>
+  <text x="802" y="330" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Offline fallback: demo/snapshot_recalls.json</text>
+
+  <rect x="782" y="368" width="294" height="100" rx="12" fill="#17232E" stroke="#2D4153"/>
+  <text x="802" y="396" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">OPERATIONAL PERSISTENCE</text>
+  <text x="802" y="422" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">SQLite / SQLModel + Demo Cache</text>
+  <text x="802" y="446" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">runbookdrift.db · demo/llm_cache.json</text>
+
+  <!-- Arrows -->
+  <path d="M304 165H376" stroke="#79B6E3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M304 298H376" stroke="#E8BD62" stroke-width="2" stroke-linecap="round"/>
+  <path d="M304 420H376" stroke="#6FD3B0" stroke-width="2" stroke-linecap="round"/>
+  <path d="M708 165H780" stroke="#F2937C" stroke-width="2" stroke-linecap="round"/>
+  <path d="M708 291H780" stroke="#79B6E3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M708 418H780" stroke="#95A5B1" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RunbookDrift — AI-Powered Incident Response with Persistent Memory">
+  <rect width="1200" height="320" rx="20" fill="#111921"/>
+  <rect x="16" y="16" width="1168" height="288" rx="16" stroke="#263645" stroke-width="1.5"/>
+
+  <circle cx="84" cy="84" r="24" fill="#1B2834" stroke="#79B6E3" stroke-width="1.5"/>
+  <path d="M84 70L96 75V84C96 92 90.8 98.8 84 101C77.2 98.8 72 92 72 84V75L84 70Z" stroke="#79B6E3" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M79 84L82.5 87.5L89.5 80.5" stroke="#6FD3B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="124" y="80" fill="#F3F7F8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">RunbookDrift</text>
+  <text x="124" y="106" fill="#A7B3BB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">AI-Powered Incident Response with Persistent Memory · Team Hexasquad</text>
+
+  <rect x="942" y="60" width="202" height="34" rx="17" fill="#1B2834" stroke="#263645"/>
+  <circle cx="962" cy="77" r="4" fill="#6FD3B0"/>
+  <text x="976" y="82" fill="#E8EEF1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">READ-ONLY SRE AGENT</text>
+
+  <rect x="58" y="146" width="248" height="116" rx="12" fill="#17232E" stroke="#263645"/>
+  <text x="78" y="175" fill="#79B6E3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">01 · INCIDENT CONTEXT</text>
+  <text x="78" y="201" fill="#E8EEF1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Alerts, Logs &amp; Statuspage</text>
+  <text x="78" y="225" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Live feeds, debug traces,</text>
+  <text x="78" y="243" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">and two-stage secret redaction</text>
+
+  <path d="M314 204H338" stroke="#5F6D78" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="346" y="146" width="248" height="116" rx="12" fill="#17232E" stroke="#263645"/>
+  <text x="366" y="175" fill="#E8BD62" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">02 · PERSISTENT MEMORY</text>
+  <text x="366" y="201" fill="#E8EEF1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Vectorize Hindsight</text>
+  <text x="366" y="225" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">recall(), retain(), reflect() across</text>
+  <text x="366" y="243" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">service &amp; playbook banks</text>
+
+  <path d="M602 204H626" stroke="#5F6D78" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="634" y="146" width="248" height="116" rx="12" fill="#17232E" stroke="#263645"/>
+  <text x="654" y="175" fill="#F2937C" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">03 · COMPARISON</text>
+  <text x="654" y="201" fill="#E8EEF1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Stateless vs. Hindsight</text>
+  <text x="654" y="225" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Groq inference comparing risky</text>
+  <text x="654" y="243" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">guesses vs. blocked harmful steps</text>
+
+  <path d="M890 204H914" stroke="#5F6D78" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="922" y="146" width="220" height="116" rx="12" fill="#17232E" stroke="#263645"/>
+  <text x="942" y="175" fill="#6FD3B0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">04 · DRIFT AUDIT</text>
+  <text x="942" y="201" fill="#E8EEF1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Actionable Insights</text>
+  <text x="942" y="225" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Audits stale RUNBOOK-CHK-04</text>
+  <text x="942" y="243" fill="#A7B3BB" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">via difflib &amp; memory citations</text>
+</svg>

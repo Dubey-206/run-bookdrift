@@ -1,65 +1,172 @@
+<div align="center">
+
+![RunbookDrift Banner](docs/assets/runbookdrift-banner.svg)
+
 # RunbookDrift
 
-**Hindsight-Powered, Read-Only SRE Incident Response & Runbook Drift Agent** — built for **HackwithHyderabad 4.0**.
+**AI-Powered Incident Response with Persistent Memory**
 
-RunbookDrift proves why stateless LLM chatbots are dangerous during production outages and demonstrates how **Vectorize Hindsight** memory gives SRE teams:
+A read-only SRE incident triage, runbook drift auditing, and live debug intelligence platform built by **Team Hexasquad** using **Next.js**, **FastAPI**, **Groq**, and **Vectorize Hindsight**.
 
-1. **Negative Learning Guardrails:** Recalls past failed mitigations from `service:{service_name}` and `postmortem_playbook` and flashes red blocks when a textbook or runbook command previously worsened an outage (e.g. `kubectl rollout restart`, `redis-cli FLUSHDB`, `--replicas=18`, `DB_POOL_MAX=100`, unsafe WAN MySQL failovers).
-2. **Parallel Stateless vs. Hindsight Comparison:** Runs the exact same error log simultaneously through a stateless LLM (left) and a Hindsight-grounded agent (right) so the safety difference is visible immediately.
-3. **Real-Time Learning (`retain`):** Operators mark a mitigation as **Worked** or **Made It Worse**, retaining the outcome immediately into Hindsight Cloud and updating citations live.
-4. **Runbook Drift Detection (`reflect`):** Compares static company runbooks (`RUNBOOK-CHK-04`) against live Hindsight memory via `reflect()` and generates a red/green side-by-side patch diff.
-5. **Real-World Live Outage Feeds & Published Postmortems:** Pulls real-time incidents from **GitHub**, **Cloudflare**, **Supabase**, and **Vercel** Statuspage APIs alongside documented real-world engineering postmortems (GitLab, AWS S3, GitHub, Cloudflare, Discord) with verifiable source links.
-6. **Wi-Fi Off Demo-Proof Mode:** Runtime `DEMO_MODE=live|cached` toggle backed by `demo/llm_cache.json`, `demo/snapshot_recalls.json`, and `demo/live_feed_snapshot.json`.
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](backend/app/main.py)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](frontend/package.json)
+[![Groq](https://img.shields.io/badge/Inference-Groq-F55036)](backend/app/ai/llm.py)
+[![Vectorize Hindsight](https://img.shields.io/badge/Memory-Vectorize_Hindsight-2A6F9A)](backend/app/memory/hindsight_client.py)
 
----
+[Evaluation Guide](docs/HACKATHON_EVALUATION_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Setup Guide](docs/SETUP.md) · [Features](docs/FEATURES.md) · [API Reference](docs/API_REFERENCE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Demo Video](https://youtu.be/b0Gh0dg92rI)
 
-## How Hindsight Memory Is Used
-
-All Vectorize Hindsight SDK imports and calls (`acreate_bank`, `aretain`, `arecall`, `areflect`) are strictly isolated in [`backend/app/memory/hindsight_client.py`](backend/app/memory/hindsight_client.py). SQLite (`backend/app/db.py`) is used strictly for UI operational metadata and timestamps — **never** for memory intelligence or ranking.
-
-### Dual Memory Bank Architecture
-- **`service:{service_name}`** (episodic memory per service, e.g. `service:checkout-api`, `service:cloudflare-edge`, `service:github-platform`, `service:gitlab-postgres`, `service:supabase-db`, `service:vercel-edge`): Stores exact incident symptoms, attempted actions that worsened outages (`WORSENED / DO NOT REPEAT`), and verified fixes with recovery time.
-- **`postmortem_playbook`** (cross-service learning): Stores generalized SRE engineering guardrails and anti-patterns distilled across services and public postmortems so lessons from one outage protect every other service.
-
-### All Three Hindsight Verbs in Action
-1. **`aretain()`** — Seeds `14` historical & real-world postmortem incidents (`28` retain calls) and continuously retains live operator outcomes (`POST /incidents/outcome`) plus live Statuspage incidents (`POST /live-feed/ingest`) across both banks.
-2. **`arecall()`** — Queries both `service:{service_name}` and `postmortem_playbook` in parallel during `POST /incidents/compare`, feeding scored memories and citations directly into the Hindsight Guardrail Agent and the always-visible **Hindsight Citations** panel.
-3. **`areflect()`** — Audits static runbook markdown (`RUNBOOK-CHK-04`) against accumulated service and playbook memory during `POST /runbook/drift` (`include_facts=True`), surfacing contradicted commands and producing a line-by-line patch diff.
+</div>
 
 ---
 
-## Real-World & Seeded Datasets
+## Table of Contents
 
-- **Live Statuspage Feeds** ([`backend/app/live_feed.py`](backend/app/live_feed.py)):
-  - GitHub Status: `https://www.githubstatus.com/api/v2/incidents.json`
-  - Cloudflare Status: `https://www.cloudflarestatus.com/api/v2/incidents.json`
-  - Supabase Status: `https://status.supabase.com/api/v2/incidents.json`
-  - Vercel Status: `https://www.vercel-status.com/api/v2/incidents.json`
-- **Documented Real-World Postmortems** ([`demo/seed_data/real_postmortems.json`](demo/seed_data/real_postmortems.json)):
-  - GitLab Database Outage (`GITLAB-2017-0131`), AWS S3 US-EAST-1 (`AWS-S3-2017-0228`), GitHub MySQL Split-Brain (`GITHUB-2018-1021`), Cloudflare Global WAF Regex (`CLOUDFLARE-2019-0702`), Cloudflare Backbone BGP (`CLOUDFLARE-2020-0717`), and Discord ScyllaDB Auth (`DISCORD-2023-1106`) — each retaining its verifiable `source_url`.
-- **Runbook Drift Fixtures** ([`demo/seed_data/past_incidents.json`](demo/seed_data/past_incidents.json), [`demo/seed_data/demo_alerts.json`](demo/seed_data/demo_alerts.json), [`demo/seed_data/runbook_checkout.md`](demo/seed_data/runbook_checkout.md)):
-  - `8` historical incidents across `checkout-api`, `payments-worker`, and `inventory-sync`, `2` live outage presets (`ALERT-LIVE-001`, `ALERT-LIVE-002`), and stale `RUNBOOK-CHK-04`.
-
----
-
-## Tech Stack
-
-- **Backend:** Python 3.11+, FastAPI, Pydantic v2, SQLModel (SQLite metadata only), `httpx`, `groq`, `hindsight-client`
-- **Memory:** Vectorize Hindsight Cloud (`https://api.hindsight.vectorize.io`)
-- **LLM:** Groq OpenAI-compatible API — primary `openai/gpt-oss-120b`, fallback `qwen/qwen3-32b` (plus JSON repair retry, rate-limit backoff, and automatic model step-down on org availability)
-- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS
+- [Product Overview](#product-overview)
+- [Problem Statement](#problem-statement)
+- [Our Solution](#our-solution)
+- [Application Screenshots & Visual Showcase](#application-screenshots--visual-showcase)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Technology Stack](#technology-stack)
+- [Installation and Local Setup](#installation-and-local-setup)
+- [Application Workflow](#application-workflow)
+- [Demo and Output Showcase](#demo-and-output-showcase)
+- [Project Structure](#project-structure)
+- [Limitations and Future Scope](#limitations-and-future-scope)
+- [Team Hexasquad](#team-hexasquad)
+- [Acknowledgements and References](#acknowledgements-and-references)
+- [License](#license)
 
 ---
 
-## Quickstart
+## Product Overview
 
-### 1. Configure Environment
+**RunbookDrift** is an operational incident-response and runbook-auditing system designed to address **outdated runbooks** and **stateless AI guesswork** during production outages.
 
-Copy `.env.example` to `.env` and add your API keys:
+Traditional LLM assistants treat every alert as a brand-new conversation. Because they lack persistent memory of what actually worked or failed in previous incidents, they routinely echo risky textbook commands (`redis-cli FLUSHDB`, `kubectl rollout restart`, scaling replicas into a saturated database, or bypassing connection poolers) and miss when static team runbooks have drifted from reality.
 
-```bash
-cp .env.example .env
+RunbookDrift integrates **Vectorize Hindsight** (`retain`, `recall`, `reflect`) alongside **Groq** inference so operational lessons persist across incidents, negative learning blocks previously harmful recovery actions, and stale documentation is surfaced through concrete line-by-line diffs.
+
+> **For Judges & Evaluators:** Start with [`docs/HACKATHON_EVALUATION_GUIDE.md`](docs/HACKATHON_EVALUATION_GUIDE.md) for a 5-minute guided verification walkthrough.
+
+---
+
+## Problem Statement
+
+On-call engineers and SRE teams encounter four compounding challenges during recurring incidents:
+
+1. **Runbook Drift:** Static markdown runbooks (`RUNBOOK-CHK-04`) decay as services, poolers, and dependencies evolve, leaving responders with instructions that no longer match production behavior.
+2. **Repeated Incidents & Lost Context:** Operational lessons learned in past postmortems remain siloed in tickets rather than actively informing future triage.
+3. **Stateless AI Blindness:** Standard LLM responses lack awareness of historical failures, making plausible but harmful recovery suggestions on critical infrastructure.
+4. **Discrepancy Blind Spots:** Without systematic reflection against incident outcomes, teams have no automated signal showing *which* runbook sections contradict lived operational history.
+
+---
+
+## Our Solution
+
+RunbookDrift connects incident telemetry directly to persistent dual-bank memory while keeping every action **read-only and human-approved**:
+
+```mermaid
+flowchart LR
+    A["Incident Context<br/>Logs, Presets & Feeds"] --> B["AI Processing<br/>Groq Inference"]
+    A --> C["Persistent Memory<br/>Hindsight retain / recall"]
+    C --> D["Historical Retrieval<br/>service:* & playbook"]
+    D --> B
+    C --> E["Runbook Drift Analysis<br/>Hindsight reflect() + difflib"]
+    B --> F["Actionable Insights<br/>Blocked Harm & Verified Fixes"]
+    E --> F
 ```
+
+- **Side-by-Side Proof (`POST /incidents/compare`):** Analyzes identical incident telemetry simultaneously with **Stateless AI** (left) and **Hindsight-Enhanced AI** (right) so the safety difference is immediately measurable.
+- **Negative Learning Guardrails:** Surfaces **Blocked Actions** from past incidents marked `worsened` alongside **Verified Safe Fixes** and provenance citations.
+- **Runbook Drift Diffs (`POST /runbook/drift`):** Uses Hindsight `reflect()` and Python `difflib.SequenceMatcher` to pinpoint outdated sections of `RUNBOOK-CHK-04` and generate a red/green patch diff.
+- **Live Debug Intelligence (`/debug/*`):** Extends the same memory + Groq investigation loop to continuous application error streams with two-stage secret redaction, prompt-injection containment, real-time SSE, and interactive observability charts.
+
+---
+
+## Application Screenshots & Visual Showcase
+
+> **Capture Notice:** Application screenshots have not yet been captured in [`docs/assets/screenshots/`](docs/assets/screenshots/README.md) because browser remote debugging was unavailable in the local inspection environment. Follow the checklist in [`docs/assets/screenshots/README.md`](docs/assets/screenshots/README.md) to capture clean, secret-free PNGs at the paths listed below.
+
+| Screen | Status & Target Path | What Evaluators Will See |
+| :--- | :--- | :--- |
+| **Main Dashboard & Incident Triage** | `[Capture Needed]` → `docs/assets/screenshots/01-incident-triage.png` | Light/Mono Corbel dashboard, top KPI tiles, Real-World & Preset alert selector, and ingestion box |
+| **Stateless AI vs. Hindsight Comparison** | `[Capture Needed]` → `docs/assets/screenshots/02-stateless-vs-hindsight.png` | Left Stateless guesses vs. Right Hindsight Blocked Actions, Verified Safe Fix, and Memory Citations |
+| **Live Debug Intelligence** | `[Capture Needed]` → `docs/assets/screenshots/03-live-debug-intelligence.png` | 6 KPI cards, side-by-side Test Case Processor, Severity Donut, Error Trends Line, and Category Bar Chart |
+| **Runbook Drift Audit** | `[Capture Needed]` → `docs/assets/screenshots/04-runbook-drift-audit.png` | `drift_score`, contradicted stale runbook sections, and line-by-line red/green `difflib` patch diff |
+| **Static Runbook Viewer** | `[Capture Needed]` → `docs/assets/screenshots/05-runbook-viewer.png` | Bundled `RUNBOOK-CHK-04` inspection drawer and `Copy Patched Runbook` workflow |
+| **Hindsight Memory Banks** | `[Capture Needed]` → `docs/assets/screenshots/06-hindsight-memory-banks.png` | Dual-bank topology (`service:{name}` episodic banks + `postmortem_playbook`) and provenance citations |
+| **Live Statuspage Feed** | `[Capture Needed]` → `docs/assets/screenshots/07-live-statuspage-feed.png` | Real-time incidents fetched from GitHub, Cloudflare, Supabase, and Vercel with `retain()` ingestion |
+| **Workspace Settings** | `[Capture Needed]` → `docs/assets/screenshots/08-workspace-settings.png` | **Light / Dark** toggle, **Mono / Pastel / Ocean / Sage** palettes, and **CACHED / LIVE** mode status |
+
+---
+
+## Key Features
+
+| Functional Area | Status | Verified Implementation Details |
+| :--- | :--- | :--- |
+| **Incident Triage** | Implemented | Preset outage alerts (`ALERT-LIVE-001`, `ALERT-LIVE-002`), live Statuspage feeds, custom trace input, and business impact estimation |
+| **Stateless vs. Hindsight Comparison** | Implemented | Parallel concurrent Groq execution comparing zero-memory responses against Hindsight-grounded guardrails |
+| **Persistent Memory Retrieval & Retention** | Implemented | Dual banks (`service:{service}` + `postmortem_playbook`) using `aretain()`, `arecall()`, and `areflect()`, plus offline snapshot fallback |
+| **Runbook Drift Audit** | Implemented | Audits `RUNBOOK-CHK-04` via Hindsight `reflect()`, scores drift (0–100), flags stale sections, and generates red/green diffs |
+| **Runbook Management** | Read/Audit Scope | Displays bundled `RUNBOOK-CHK-04` (`GET /demo/runbook`) and copies patched markdown (`Copy Patched Runbook`); multi-runbook CRUD/upload is planned future scope |
+| **Live Debug Intelligence** | Implemented | Cookie/token-authenticated `/debug/*` APIs, inline Test Case Processor, 2-stage redactor, Fingerprinter, asyncio queue, SSE stream, interactive SVG analytics charts, local collector CLI |
+| **Hindsight Memory Banks** | Implemented | Dedicated **Memory Banks** tab displaying service-level vs. playbook banks and active memory citations |
+| **Workspace Settings** | Implemented | Runtime `LIVE` / `CACHED` switch (`POST /demo/mode`), Light/Dark toggle (Light + Mono default), and 4 colour palettes |
+
+See [`docs/FEATURES.md`](docs/FEATURES.md) for deeper technical coverage.
+
+---
+
+## System Architecture
+
+![RunbookDrift System Architecture](docs/assets/architecture-diagram.svg)
+
+All Vectorize Hindsight SDK calls (`acreate_bank`, `aretain`, `arecall`, `areflect`) live exclusively inside [`backend/app/memory/hindsight_client.py`](backend/app/memory/hindsight_client.py), verified by automated tests. Full component responsibilities and sequence diagrams are documented in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Responsibility |
+| :--- | :--- | :--- |
+| **Frontend** | Next.js 15, React 19, TypeScript, Tailwind CSS v4, `motion`, `lucide-react` | App Router dashboard, Corbel Light/Mono design system, interactive SVG analytics charts, SSE live stream client |
+| **Backend** | Python 3.11+, FastAPI, Uvicorn, Pydantic v2, `pydantic-settings`, `httpx`, `python-multipart` | Async REST & SSE endpoints, auth/CSRF/rate-limit middleware, log normalizer, secret redactor, and investigation queue |
+| **AI Inference** | Groq (`openai/gpt-oss-120b` primary, `qwen/qwen3-32b` fallback) | Structured JSON diagnosis, hypothesis ranking, runbook drift patching, repair retry, SHA-256 prompt-hash cache |
+| **Persistent Memory** | Vectorize Hindsight (`hindsight-client`) | Episodic (`service:*`) and playbook (`postmortem_playbook`) retention, recall, and reflection |
+| **Metadata & Telemetry Store** | SQLModel + SQLite (`backend/runbookdrift.db`) | Stores triage run counters, normalized debug events, fingerprinted groups, `DebugReport`s, and collector projects |
+| **Local Collector & Demo Target** | Python collector (`collector/runbookdrift_collector.py`) + Node.js HTTP service (`sample_app/server.js`) | Scoped read-only log tailer with rotation handling and controlled fault-injection target (`:4100`) |
+
+---
+
+## Installation and Local Setup
+
+See [`docs/SETUP.md`](docs/SETUP.md) for full Windows PowerShell and Linux/macOS steps.
+
+### Quick Start (Windows PowerShell)
+
+```powershell
+# 1. Clone & configure environment
+git clone https://github.com/Dubey-206/Run-BookDrift.git
+cd Run-BookDrift
+Copy-Item .env.example .env
+
+# 2. Backend setup & start (port 8000)
+python -m venv backend\.venv
+.\backend\.venv\Scripts\pip.exe install -e ".\backend[dev]"
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# 3. Frontend setup & start (port 3000, in a second terminal)
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+### Safe Environment Template (`.env.example`)
+
+All required and optional variables are documented in [`.env.example`](.env.example) and [`frontend/.env.example`](frontend/.env.example):
 
 ```env
 HINDSIGHT_API_KEY=hsk_your_hindsight_api_key
@@ -69,75 +176,123 @@ GROQ_MODEL=openai/gpt-oss-120b
 GROQ_FALLBACK_MODEL=qwen/qwen3-32b
 DEMO_MODE=live
 NEXT_PUBLIC_API_URL=http://localhost:8000
+DEBUG_INGEST_TOKEN=rbd_your_local_debug_token_change_me
 ```
 
-### 2. Install Dependencies
+> **Note:** Set `DEMO_MODE=cached` if running offline preset demonstrations without API keys. Never commit `.env` or real credentials.
 
-```bash
-python3 -m venv backend/.venv
-backend/.venv/bin/pip install -e "backend[dev]"
-cd frontend && npm install
-```
+### Troubleshooting
 
-### 3. Seed Hindsight Cloud, Freeze Offline Snapshots, and Run Live
+Common setup errors (`401` token mismatch in Live Debug, `422 CacheMissError` in cached mode, `503` unconfigured keys, Windows PowerShell `npx.cmd` usage) are documented in [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md).
 
-```bash
-make seed          # Seeds 14 incidents (28 retain calls) into Hindsight Cloud
-make freeze-demo   # Captures live Statuspage feed, Hindsight recalls/reflect, & Groq cache
-make dev           # Starts FastAPI (port 8000) + Next.js (port 3000)
-```
+---
 
-Then open [http://localhost:3000](http://localhost:3000).
+## Application Workflow
 
-### 4. Offline Demo Mode (Wi-Fi OFF)
+1. **Start Backend & Frontend:** Access `http://localhost:3000` (API OpenAPI docs at `http://127.0.0.1:8000/docs`).
+2. **Explore Incident Triage:** Pick `ALERT-LIVE-001` from **Drift Presets**, pick a live **Statuspage** incident, or paste a custom log in **LIVE** mode.
+3. **Compare Stateless vs. Hindsight:** Click **Analyze: Stateless vs. Hindsight** to inspect parallel recommendations, blocked dangerous commands, and provenance citations.
+4. **Retain Operational Outcomes:** Mark an outcome as **Worked** or **Made It Worse** in the Outcome Bar to watch live `retain()` updates.
+5. **Inspect Runbook & Audit Drift:** Expand `RUNBOOK-CHK-04` inside ingestion, then click **Detect Runbook Drift** (or open **Drift Audit**) to inspect Hindsight `reflect()` findings and the side-by-side patch diff.
+6. **Live Debug Intelligence:** Open **Live Debug**, authenticate with `DEBUG_INGEST_TOKEN` from `.env`, and submit logs via **Test Case Processor & Live AI Reply** or the local collector.
 
-```bash
-make demo-cached
-```
+---
 
-### 5. Live Debug Intelligence (Windows PowerShell & Sample Payment API)
+## Demo and Output Showcase
 
-Start RunbookDrift + the standalone Sample Payment API (`sample_app/server.js`):
+- **Demonstration Video:** [Watch on YouTube](https://youtu.be/b0Gh0dg92rI)
+- **Verified Example (`payments-worker` `DuplicatePreparedStatementError` in `LIVE` mode):**
+  - *Stateless AI (`openai/gpt-oss-120b`):* Recommended modifying the connection string to bypass PgBouncer directly to the RDS primary.
+  - *Hindsight-Enhanced AI:* Recalled `12` memory citations (`INC-2026-0520`, `INC-2026-0308`), explicitly **blocked** direct RDS bypass, force-restart without drain, and raising `DB_POOL_MAX=100`, and returned the safe fix (`statement_cache_size=0` while preserving PgBouncer transaction pooling, `confidence: 0.96`).
+- **Verified Drift Audit (`RUNBOOK-CHK-04`):** Returned `drift_score: 92` with `54` side-by-side `diff_rows` replacing outdated restart/flush steps.
+- **API Documentation:** See all endpoints in [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md).
 
-```powershell
-# Terminal 1 — FastAPI Backend (from W:\Hackathons\HWH-4.0\backend)
-$env:DEMO_MODE = "cached"   # omit or set "live" when GROQ_API_KEY & HINDSIGHT_API_KEY are configured in .env
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+---
 
-# Terminal 2 — Next.js Frontend (from W:\Hackathons\HWH-4.0\frontend)
-npm.cmd run dev
+## Project Structure
 
-# Terminal 3 — Independent Sample Payment API (from W:\Hackathons\HWH-4.0\sample_app)
-node server.js
-
-# Terminal 4 — Persistent Read-Only Log Collector (from W:\Hackathons\HWH-4.0)
-# Reads DEBUG_INGEST_TOKEN from .env or $env:DEBUG_INGEST_TOKEN
-.\backend\.venv\Scripts\python.exe .\collector\runbookdrift_collector.py `
-  --project-dir "W:\Hackathons\HWH-4.0\sample_app" `
-  --log-file "logs/app.log" `
-  --service "checkout-api" `
-  --app "sample-payment-api" `
-  --env "dev" `
-  --from-start
-```
-
-Trigger a controlled fault, verify recovery, and view Live Debug Intelligence:
-
-```powershell
-# Inject a fault and fire a failing payment request
-Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:4100/admin/fault" -ContentType "application/json" -Body '{"fault":"redis_timeout"}'
-try { Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:4100/pay" } catch { $_.Exception.Response.StatusCode }
-
-# Recover the sample app and verify normal 200 responses
-Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:4100/admin/fault" -ContentType "application/json" -Body '{"fault":"none"}'
-Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:4100/pay" -ContentType "application/json" -Body '{"amount":49,"currency":"USD"}'
-```
-
-### 6. Run Tests
-
-```powershell
-cd backend; .\.venv\Scripts\python.exe -m pytest -v
-cd frontend; .\node_modules\.bin\tsc.cmd --noEmit; npm.cmd run build
+```text
+Run-BookDrift/
+├── .env.example                       # Root environment template (backend, collector, API URL)
+├── .gitignore                         # Ignores .env, .venv, *.db, node_modules, .next
+├── CONTRIBUTING.md                    # Architectural invariants and verification checks
+├── Makefile                           # POSIX/GNU Make targets (dev, seed, freeze-demo, demo-cached, test)
+├── README.md                          # Project landing page
+├── backend/
+│   ├── pyproject.toml                 # Python >=3.11 dependencies & pytest config
+│   ├── app/
+│   │   ├── main.py                    # FastAPI app, lifespan queue, CORS, /health
+│   │   ├── config.py                  # Pydantic Settings & runtime DEMO_MODE toggle
+│   │   ├── db.py                      # SQLite / SQLModel persistence
+│   │   ├── schemas.py                 # Core incident, citation, outcome & drift schemas
+│   │   ├── live_feed.py               # GitHub / Cloudflare / Supabase / Vercel Statuspage fetcher
+│   │   ├── ai/                        # GroqJSONClient (llm.py), compare.py, drift.py
+│   │   ├── memory/hindsight_client.py # Single-file Hindsight Cloud adapter & snapshot fallback
+│   │   ├── debug/                     # Security, 2-stage sanitizer, normalizer, store, queue, investigator, SSE
+│   │   └── routes/                    # incidents.py, runbook.py, debug.py
+│   └── tests/                         # 26 pytest unit, pipeline & security tests
+├── collector/
+│   └── runbookdrift_collector.py      # Read-only, offset-persisting local log tailer CLI
+├── demo/
+│   ├── freeze_demo.py                 # Freezes live snapshots into demo/*.json
+│   ├── llm_cache.json                 # Cached Groq completions
+│   ├── snapshot_recalls.json          # Cached Hindsight recall & reflect responses
+│   ├── live_feed_snapshot.json        # Offline public Statuspage snapshot
+│   └── seed_data/                     # Seed alerts, past incidents, real postmortems, runbook_checkout.md
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── FEATURES.md
+│   ├── HACKATHON_EVALUATION_GUIDE.md
+│   ├── SETUP.md
+│   ├── API_REFERENCE.md
+│   ├── TROUBLESHOOTING.md
+│   └── assets/                        # Banner SVG, architecture SVG, 1280x640 social preview, screenshots/
+├── frontend/
+│   ├── .env.example                   # NEXT_PUBLIC_API_URL template
+│   ├── package.json                   # Next.js 15, React 19, Tailwind v4, motion, lucide-react
+│   ├── components/ui/corbel-sales-dashboard.tsx
+│   └── app/                           # page.tsx, lib/ (api.ts, debugApi.ts), components/ & debug/
+└── sample_app/                        # Standalone fault-injectable Node.js Payment API (:4100)
 ```
 
 ---
+
+## Limitations and Future Scope
+
+### Current Limitations
+- **Multi-Runbook CRUD Not Yet Implemented:** Users can view the bundled `RUNBOOK-CHK-04` document and copy memory-patched markdown from Drift Audit; uploading or saving multiple custom runbooks is not yet supported in the UI.
+- **Remote Hindsight Persistence Requires `HINDSIGHT_API_KEY`:** Without a live key, RunbookDrift operates safely using `demo/snapshot_recalls.json` and in-memory session citations that reset across backend restarts.
+- **Single-Process Queue & Rate Limiter:** Background investigation queueing (`asyncio.Queue`) and rate limiting are in-process rather than Redis-backed.
+- **Pattern-Based Redaction Scope:** Two-stage secret redaction covers common token patterns (`gsk_`, `hsk_`, JWTs, PEM keys, DB credentials) and cannot guarantee detection of unknown arbitrary secret formats.
+
+### Future Scope
+- Multi-runbook management UI with repository sync and PR diff proposals.
+- Docker/Kubernetes log collectors paired with Redis-backed distributed worker queues and rate limits.
+- Embedding version tracking and incremental memory compaction audits.
+- Expanded evaluation harnesses and reproducible benchmark suites across additional languages and cloud providers.
+
+---
+
+## Team Hexasquad
+
+1. **L Shri Charan** — Team Leader
+2. **Sanjay Krishna**
+3. **RUKESH S.G**
+4. **SANJAY N**
+5. **Pandaram Dillibabu**
+6. **Nishant S**
+
+---
+
+## Acknowledgements and References
+
+- [Vectorize Hindsight Documentation](https://docs.vectorize.io/) — Persistent agent memory (`retain`, `recall`, `reflect`)
+- [Groq API Documentation](https://console.groq.com/docs) — Fast structured JSON LLM inference
+- [FastAPI](https://fastapi.tiangolo.com/) & [Next.js](https://nextjs.org/docs)
+- Published engineering postmortems referenced in `demo/seed_data/real_postmortems.json` (GitLab, AWS S3, GitHub, Cloudflare, Discord)
+
+---
+
+## License
+
+No `LICENSE` file is currently included in this repository. Before public open-source distribution, add an explicit license file (such as **MIT** or **Apache-2.0**) chosen by **Team Hexasquad**.
